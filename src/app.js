@@ -76,3 +76,48 @@ document.querySelector("#playerDialog").addEventListener("click", event => {
 });
 document.querySelector("#year").textContent = new Date().getFullYear();
 render();
+
+// Text-to-video prompt studio: prepares a detailed prompt and copies it for use
+// with a connected video-generation provider. It does not render video by itself.
+const promptForm = document.querySelector("#videoPromptForm");
+if (promptForm) {
+  promptForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const scene = document.querySelector("#videoPrompt").value.trim();
+    const cast = document.querySelector("#castChoice").value;
+    const format = document.querySelector("#videoFormat").value;
+    const captions = document.querySelector("#captionsOn").checked;
+    const subtitle = document.querySelector("#subtitleText").value.trim();
+    const castDescription = {
+      boys: "Include boys or young men as characters, shown respectfully and naturally.",
+      girls: "Include girls or young women as characters, shown respectfully and naturally.",
+      mixed: "Include a mixed group of boys and girls as characters, shown respectfully and naturally.",
+      none: "Do not show any people."
+    }[cast];
+    const prompt = [
+      "Create an original video based on this scene: " + scene,
+      castDescription,
+      "Aspect ratio: " + format + ".",
+      captions ? "Add readable, accurately spelled subtitles at the bottom: " + (subtitle || "Generate concise subtitles matching the spoken dialogue.") : "Do not add subtitles or text overlays.",
+      "Use clear visuals, natural movement, consistent characters, and suitable lighting."
+    ].join("\n");
+    const status = document.querySelector("#creatorStatus");
+    try {
+      await navigator.clipboard.writeText(prompt);
+      status.textContent = "Your video prompt has been copied. Paste it into a connected AI video generator to render the video.";
+    } catch {
+      status.textContent = "Your prompt is ready. Select and copy the text below, then paste it into an AI video generator.";
+      let output = document.querySelector("#generatedPrompt");
+      if (!output) {
+        output = document.createElement("textarea");
+        output.id = "generatedPrompt";
+        output.rows = 7;
+        output.readOnly = true;
+        output.style.width = "100%";
+        output.style.marginTop = "12px";
+        promptForm.append(output);
+      }
+      output.value = prompt;
+    }
+  });
+}
