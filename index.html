@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b12" />
+  <meta name="description" content="Discover and watch videos on Cine Video Free." />
+  <title>Cine Video Free</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles.css" />
+  <script type="module" src="/src/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Cine Video Free home"><span class="brand-mark">▶</span><span>CINE<span class="brand-light">VIDEO</span></span></a>
+    <nav class="main-nav"><a class="active" href="#home">Home</a><a href="#discover">Discover</a><a href="#library">My List</a></nav>
+    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search videos..." aria-label="Search videos"></label>
+    <button class="avatar" aria-label="Profile">D</button>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR VIDEO DESTINATION</p>
+        <h1>Stories worth<br><em>watching.</em></h1>
+        <p class="hero-desc">Find something good. Press play. Enjoy the moment.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#discover">Explore videos <span>→</span></a><a class="text-btn" href="#library">My watchlist</a></div>
+      </div>
+      <div class="hero-art" aria-label="Featured video artwork">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"></div>
+        <div class="art-caption"><span>FEATURED</span><strong>Find your<br>next favorite.</strong></div>
+        <div class="art-play">▶</div>
+      </div>
+    </section>
+    <section class="content-section" id="discover">
+      <div class="section-heading"><div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>Explore videos</h2></div><p class="muted" id="resultCount">6 videos</p></div>
+      <div class="filters" id="filters"><button class="filter active" data-category="All">All videos</button><button class="filter" data-category="Nature">Nature</button><button class="filter" data-category="Learning">Learning</button><button class="filter" data-category="Lifestyle">Lifestyle</button></div>
+      <div class="video-grid" id="videoGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No videos found. Try another search.</p>
+    </section>
+    <section class="watchlist-section" id="library"><div><p class="eyebrow">SAVE IT FOR LATER</p><h2>Your watchlist</h2><p class="muted">Tap the bookmark on any video to save it here.</p></div><div class="watchlist-items" id="watchlistItems">Your saved videos will appear here.</div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">▶</span><span>CINE<span class="brand-light">VIDEO</span></span></a><span>Made for curious minds.</span><span>© <span id="year"></span> Cine Video Free</span></footer>
+  <dialog id="playerDialog"><button class="close-btn" id="closePlayer" aria-label="Close player">×</button><video id="videoPlayer" controls playsinline></video><div class="player-caption"><p class="eyebrow">NOW PLAYING</p><h2 id="playerTitle"></h2></div></dialog>
+</body>
+</html>
