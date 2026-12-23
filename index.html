@@ -17,7 +17,7 @@
     <a class="brand" href="#" aria-label="Cine Video Free home"><span class="brand-mark">▶</span><span>CINE<span class="brand-light">VIDEO</span></span></a>
     <nav class="main-nav"><a class="active" href="#home">Home</a><a href="#discover">Discover</a><a href="#library">My List</a></nav>
     <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search videos..." aria-label="Search videos"></label>
-    <button class="avatar" aria-label="Profile">D</button>
+    <div class="top-actions"><button class="upload-top" id="openUpload">＋ Upload</button><button class="avatar" id="openAccount" aria-label="Account">D</button></div>
   </header>
   <main id="home">
     <section class="hero">
@@ -41,6 +41,8 @@
     </section>
     <section class="watchlist-section" id="library"><div><p class="eyebrow">SAVE IT FOR LATER</p><h2>Your watchlist</h2><p class="muted">Tap the bookmark on any video to save it here.</p></div><div class="watchlist-items" id="watchlistItems">Your saved videos will appear here.</div></section>
   </main>
+  <dialog id="uploadDialog" class="form-dialog"><button class="close-btn" data-close="uploadDialog" aria-label="Close">×</button><p class="eyebrow">ADD TO YOUR LIBRARY</p><h2>Upload a video</h2><form id="uploadForm"><label>Video title<input id="uploadTitle" required maxlength="70" placeholder="Enter video title"></label><label>Category<select id="uploadCategory"><option>Nature</option><option>Learning</option><option>Lifestyle</option><option>Entertainment</option></select></label><label>Choose video file<input id="uploadFile" type="file" accept="video/*" required></label><p class="form-note">This demo previews a video in your current browser session. Permanent hosting is not connected yet.</p><button class="primary-btn" type="submit">Add video</button></form></dialog>
+  <dialog id="accountDialog" class="form-dialog"><button class="close-btn" data-close="accountDialog" aria-label="Close">×</button><p class="eyebrow">YOUR CINEVIDEO ACCOUNT</p><h2 id="accountHeading">Welcome</h2><form id="accountForm"><label>Your name<input id="accountName" maxlength="40" placeholder="Enter your name" required></label><label>Email address<input id="accountEmail" type="email" placeholder="you@example.com" required></label><button class="primary-btn" type="submit">Continue</button></form><p class="form-note">Demo profile only. Secure sign-in and account storage need an authentication service.</p></dialog>
   <footer><a class="brand footer-brand" href="#"><span class="brand-mark">▶</span><span>CINE<span class="brand-light">VIDEO</span></span></a><span>Made for curious minds.</span><span>© <span id="year"></span> Cine Video Free</span></footer>
   <dialog id="playerDialog"><button class="close-btn" id="closePlayer" aria-label="Close player">×</button><video id="videoPlayer" controls playsinline></video><div class="player-caption"><p class="eyebrow">NOW PLAYING</p><h2 id="playerTitle"></h2></div></dialog>
 </body>
