@@ -15,7 +15,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Cine Video Free home"><span class="brand-mark">▶</span><span>CINE<span class="brand-light">VIDEO</span></span></a>
-    <nav class="main-nav"><a class="active" href="#home">Home</a><a href="#discover">Discover</a><a href="#library">My List</a></nav>
+    <nav class="main-nav"><a class="active" href="#home">Home</a><a href="#discover">Discover</a><a href="#create">Create</a><a href="#library">My List</a></nav>
     <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search videos..." aria-label="Search videos"></label>
     <div class="top-actions"><button class="upload-top" id="openUpload">＋ Upload</button><button class="avatar" id="openAccount" aria-label="Account">D</button></div>
   </header>
@@ -39,6 +39,20 @@
       <div class="video-grid" id="videoGrid"></div>
       <p class="empty-state" id="emptyState" hidden>No videos found. Try another search.</p>
     </section>
+  <section class="creator-section" id="create">
+    <div class="creator-intro"><p class="eyebrow">AI VIDEO STUDIO</p><h2>Turn your words into a video.</h2><p class="muted">Write a scene, choose the people in it, and add captions that appear at the bottom.</p></div>
+    <form id="videoPromptForm" class="creator-form">
+      <label>Describe your video<textarea id="videoPrompt" rows="4" maxlength="1200" placeholder="Example: Two friends walking through a beautiful park at sunset, talking and smiling..." required></textarea></label>
+      <div class="creator-options">
+        <label>People in the video<select id="castChoice"><option value="boys">Boys / young men</option><option value="girls">Girls / young women</option><option value="mixed">Boys and girls</option><option value="none">No people</option></select></label>
+        <label>Video format<select id="videoFormat"><option value="16:9">Landscape (16:9)</option><option value="9:16">Portrait (9:16)</option><option value="1:1">Square (1:1)</option></select></label>
+      </div>
+      <label class="toggle-line"><input id="captionsOn" type="checkbox" checked> Show subtitles at the bottom of the video</label>
+      <label>Subtitle text<textarea id="subtitleText" rows="2" maxlength="500" placeholder="Type the words you want displayed at the bottom..."></textarea></label>
+      <button class="primary-btn" type="submit">Prepare my video prompt <span>→</span></button>
+      <p class="form-note" id="creatorStatus" aria-live="polite">AI video generation needs a connected video-generation service. This form prepares your instructions; it does not generate a video yet.</p>
+    </form>
+  </section>
     <section class="watchlist-section" id="library"><div><p class="eyebrow">SAVE IT FOR LATER</p><h2>Your watchlist</h2><p class="muted">Tap the bookmark on any video to save it here.</p></div><div class="watchlist-items" id="watchlistItems">Your saved videos will appear here.</div></section>
   </main>
   <dialog id="uploadDialog" class="form-dialog"><button class="close-btn" data-close="uploadDialog" aria-label="Close">×</button><p class="eyebrow">ADD TO YOUR LIBRARY</p><h2>Upload a video</h2><form id="uploadForm"><label>Video title<input id="uploadTitle" required maxlength="70" placeholder="Enter video title"></label><label>Category<select id="uploadCategory"><option>Nature</option><option>Learning</option><option>Lifestyle</option><option>Entertainment</option></select></label><label>Choose video file<input id="uploadFile" type="file" accept="video/*" required></label><p class="form-note">This demo previews a video in your current browser session. Permanent hosting is not connected yet.</p><button class="primary-btn" type="submit">Add video</button></form></dialog>
